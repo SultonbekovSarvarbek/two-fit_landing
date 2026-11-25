@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two Fit — покупай и продавай абонементы 1Fit</title>
-<meta name="description" content="Two Fit — Telegram-бот, где покупают и продают абонементы 1Fit. Связь и сопровождение сделки — через оператора.">
-<meta property="og:title" content="Two Fit — абонементы 1Fit из рук в руки">
-<meta property="og:description" content="Покупай и продавай абонементы 1Fit. Связь и сопровождение сделки — через оператора.">
+<title>2FIT — абонементы фитнес-клубов из рук в руки</title>
+<meta name="description" content="2FIT — Telegram-бот, где продают и покупают оставшийся срок абонементов 1Fit, Ozone Fitness Club, Fitness Embassy и UFC Gym. Покупатель связывается с продавцом напрямую.">
+<meta property="og:title" content="2FIT — абонементы фитнес-клубов из рук в руки">
+<meta property="og:description" content="Продавайте и покупайте оставшийся срок абонементов 1Fit, Ozone, Fitness Embassy и UFC Gym. Каждое объявление проверяет администратор.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#F2EEE3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315150F'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='900' font-size='34' text-anchor='middle' fill='%23C6F432'%3E2F%3C/text%3E%3C/svg%3E">
@@ -180,6 +180,21 @@ section { padding: var(--section) 0; }
 .points h3 { font-family: var(--body); font-weight: 600; font-size: 20px; letter-spacing: 0; line-height: 1.3; }
 .points p { grid-column: 2; color: rgba(242, 238, 227, .68); font-size: 17px; }
 
+/* Клубы */
+.clubs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.clubs li {
+  background: var(--paper-2); border-radius: 22px; padding: 24px 22px;
+  display: grid; gap: 14px; align-content: start;
+}
+.clubs .mark { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: var(--ink); display: grid; place-items: center; }
+.clubs .mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.clubs .mark.fit { background: #3447F6; }
+.clubs .mark.fit img { object-fit: contain; padding: 0 3px; }
+.clubs h3 { font-weight: 700; font-size: 20px; line-height: 1.2; }
+.clubs p { color: var(--ink-2); font-size: 16px; }
+.clubs .tag { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.clubs-note { margin-top: 24px; color: var(--ink-2); font-size: 16px; }
+
 /* Вопросы */
 .faq { max-width: 860px; }
 .faq details { border-top: 1px solid var(--line); }
@@ -216,6 +231,7 @@ footer p { max-width: 46em; }
   body { font-size: 17px; }
   nav a.link { display: none; }
   .hero .wrap, .operator .wrap { grid-template-columns: minmax(0, 1fr); }
+  .clubs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tickets { max-width: 380px; margin-top: 12px; }
   .steps { grid-template-columns: minmax(0, 1fr); border-top: 0; }
   .steps li, .steps li + li { padding: 24px 0; border-left: 0; border-top: 2px solid var(--ink); display: grid; grid-template-columns: 72px 1fr; column-gap: 12px; }
@@ -227,6 +243,9 @@ footer p { max-width: 46em; }
   .final .btn { width: 100%; justify-content: center; }
 }
 @media (max-width: 420px) {
+  .clubs { grid-template-columns: minmax(0, 1fr); }
+  .clubs li { grid-template-columns: 56px 1fr; column-gap: 14px; padding: 18px; }
+  .clubs .mark { width: 56px; height: 56px; grid-row: span 3; }
   .hero .cta .btn { width: 100%; justify-content: center; }
 }
 </style>
@@ -235,10 +254,10 @@ footer p { max-width: 46em; }
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Two Fit"><i>2F</i>Two Fit</a>
+    <a class="logo" href="#top" aria-label="2FIT"><i>2F</i>2FIT</a>
     <nav>
+      <a class="link" href="#clubs">Клубы</a>
       <a class="link" href="#how">Как это работает</a>
-      <a class="link" href="#operator">Оператор</a>
       <a class="link" href="#faq">Вопросы</a>
       <a class="btn btn-ink btn-sm" href="https://t.me/twofit_uz_bot" target="_blank" rel="noopener">Открыть бота</a>
     </nav>
@@ -250,8 +269,8 @@ footer p { max-width: 46em; }
     <div class="wrap">
       <div>
         <p class="label">Telegram-бот · @twofit_uz_bot</p>
-        <h1>Абонемент 1Fit ищет <mark>нового владельца</mark></h1>
-        <p class="lead">Two Fit — бот, где покупают и продают абонементы 1Fit. Связь и сопровождение сделки — через оператора.</p>
+        <h1>Абонемент в зал ищет <mark>нового владельца</mark></h1>
+        <p class="lead">2FIT — бот, где продают и покупают оставшийся срок абонементов 1Fit, Ozone, Fitness Embassy и UFC Gym. Покупатель звонит или пишет продавцу напрямую.</p>
         <div class="cta">
           <a class="btn btn-ink" href="https://t.me/twofit_uz_bot" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.100-8.200c.4-.4-.1-.5-.6-.2L7.300 13.200 2.500 11.700c-1-.3-1.100-1 .2-1.500L20.600 3.300c.9-.3 1.600.2 1.300 1Z"/></svg>
@@ -263,21 +282,57 @@ footer p { max-width: 46em; }
 
       <div class="tickets" aria-hidden="true">
         <div class="ticket sell">
-          <div class="t-top"><span>Two Fit</span><span>01</span></div>
+          <div class="t-top"><span>2FIT</span><span>01</span></div>
           <div class="t-name">Продаю</div>
-          <p class="t-sub">Абонемент 1Fit, который больше не нужен</p>
-          <div class="t-cut"><span>Сделка</span><b>через оператора</b></div>
+          <p class="t-sub">Абонемент в клуб, который больше не нужен</p>
+          <div class="t-cut"><span>Объявление</span><b>проверено</b></div>
         </div>
         <div class="swap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>
         </div>
         <div class="ticket buy">
-          <div class="t-top"><span>Two Fit</span><span>02</span></div>
+          <div class="t-top"><span>2FIT</span><span>02</span></div>
           <div class="t-name">Куплю</div>
-          <p class="t-sub">Абонемент 1Fit у прежнего владельца</p>
-          <div class="t-cut"><span>Сделка</span><b>через оператора</b></div>
+          <p class="t-sub">Оставшийся срок у прежнего владельца</p>
+          <div class="t-cut"><span>Связь</span><b>напрямую</b></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="clubs" class="rule">
+    <div class="wrap">
+      <div class="s-head">
+        <p class="label">Клубы</p>
+        <h2>Абонементы каких клубов здесь продают</h2>
+      </div>
+      <ul class="clubs">
+        <li>
+          <span class="mark fit"><img src="logos/1fit.svg" alt="" width="64" height="64"></span>
+          <h3>1Fit</h3>
+          <p class="tag">Приложение-агрегатор</p>
+          <p>Бот сам предложит цену по текущим ценам 1Fit — можно взять её или указать свою.</p>
+        </li>
+        <li>
+          <span class="mark"><img src="logos/ozone.png" alt="" width="64" height="64"></span>
+          <h3>Ozone Fitness Club</h3>
+          <p class="tag">Фитнес-клуб</p>
+          <p>Цену называет продавец.</p>
+        </li>
+        <li>
+          <span class="mark"><img src="logos/embassy.png" alt="" width="64" height="64"></span>
+          <h3>Fitness Embassy</h3>
+          <p class="tag">Фитнес-клуб</p>
+          <p>Цену называет продавец.</p>
+        </li>
+        <li>
+          <span class="mark"><img src="logos/ufc.png" alt="" width="64" height="64"></span>
+          <h3>UFC Gym</h3>
+          <p class="tag">Фитнес-клуб</p>
+          <p>Цену называет продавец.</p>
+        </li>
+      </ul>
+      <p class="clubs-note">Список клубов будет расти. Абонемент переоформляется на покупателя в клубе или в приложении 1Fit — по правилам клуба.</p>
     </div>
   </section>
 
@@ -297,17 +352,17 @@ footer p { max-width: 46em; }
         <li>
           <div class="n">1</div>
           <h3>Откройте бота</h3>
-          <p>Запустите @twofit_uz_bot в Telegram и выберите покупку.</p>
+          <p>Запустите @twofit_uz_bot в Telegram и откройте «Все абонементы».</p>
         </li>
         <li>
           <div class="n">2</div>
-          <h3>Выберите абонемент</h3>
-          <p>Посмотрите предложения продавцов и отметьте то, что вам подходит.</p>
+          <h3>Выберите клуб и абонемент</h3>
+          <p>Отфильтруйте по клубу и городу: видно, сколько дней осталось и сколько это стоит.</p>
         </li>
         <li>
           <div class="n">3</div>
-          <h3>Оператор проведёт сделку</h3>
-          <p>Он свяжется с вами и продавцом и останется на связи до конца.</p>
+          <h3>Свяжитесь с продавцом</h3>
+          <p>Позвоните или напишите ему в Telegram. Платите только после того, как абонемент переоформлен на вас.</p>
         </li>
       </ol>
 
@@ -315,43 +370,43 @@ footer p { max-width: 46em; }
         <li>
           <div class="n">1</div>
           <h3>Откройте бота</h3>
-          <p>Запустите @twofit_uz_bot в Telegram и выберите продажу.</p>
+          <p>Запустите @twofit_uz_bot в Telegram и нажмите «Продать абонемент».</p>
         </li>
         <li>
           <div class="n">2</div>
-          <h3>Расскажите об абонементе</h3>
-          <p>Укажите, что продаёте и на каких условиях — бот подскажет, что нужно.</p>
+          <h3>Выберите клуб и заполните объявление</h3>
+          <p>Дата окончания, дни заморозки, цена и скриншот абонемента — его видит только администратор.</p>
         </li>
         <li>
           <div class="n">3</div>
-          <h3>Оператор проведёт сделку</h3>
-          <p>Когда найдётся покупатель, оператор свяжет вас и сопроводит передачу.</p>
+          <h3>Проверка и публикация</h3>
+          <p>Размещение — 30 000 сум, один раз. Администратор проверит объявление и опубликует, а покупатели позвонят вам сами.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section id="operator" class="operator dark">
+  <section id="why" class="operator dark">
     <div class="wrap">
       <div>
-        <p class="label">Зачем оператор</p>
-        <h2>Между продавцом и покупателем — <em>живой человек</em></h2>
+        <p class="label">Почему 2FIT</p>
+        <h2>Каждое объявление <em>проверено</em></h2>
       </div>
       <ul class="points">
         <li>
           <span class="k">01</span>
-          <h3>Связь — через оператора</h3>
-          <p>Не нужно искать вторую сторону по чатам и договариваться с незнакомцем напрямую.</p>
+          <h3>Проверка администратором</h3>
+          <p>Перед публикацией администратор сверяет объявление со скриншотом абонемента.</p>
         </li>
         <li>
           <span class="k">02</span>
-          <h3>Сопровождение сделки</h3>
-          <p>Оператор ведёт сделку от первой заявки до передачи абонемента.</p>
+          <h3>Прямая связь</h3>
+          <p>Покупатель видит имя, телефон и Telegram продавца и договаривается с ним сам — без посредников.</p>
         </li>
         <li>
           <span class="k">03</span>
-          <h3>Всё в одном месте</h3>
-          <p>Заявка, вопросы и сама сделка — в Telegram, без отдельных приложений и регистраций.</p>
+          <h3>Всё в Telegram</h3>
+          <p>Каталог, объявления и связь с продавцом — в боте и мини-приложении, без регистраций. Мы никогда не спрашиваем пароли и коды входа.</p>
         </li>
       </ul>
     </div>
@@ -365,12 +420,24 @@ footer p { max-width: 46em; }
       </div>
       <div class="faq">
         <details open>
-          <summary>Что такое Two Fit?</summary>
-          <p>Это Telegram-бот, в котором можно купить или продать абонемент 1Fit. Продавец и покупатель встречаются в одном месте, а сделку сопровождает оператор.</p>
+          <summary>Что такое 2FIT?</summary>
+          <p>Это Telegram-бот, где продают и покупают оставшийся срок абонементов фитнес-клубов. Продавец размещает объявление, администратор его проверяет, а покупатель связывается с продавцом напрямую.</p>
         </details>
         <details>
-          <summary>Как я свяжусь с продавцом или покупателем?</summary>
-          <p>Через оператора Two Fit. Он выходит на связь с обеими сторонами и ведёт сделку.</p>
+          <summary>Абонементы каких клубов можно продать?</summary>
+          <p>1Fit, Ozone Fitness Club, Fitness Embassy и UFC Gym. Список будет расти. Абонемент должен быть таким, который клуб разрешает переоформить на другого человека.</p>
+        </details>
+        <details>
+          <summary>Сколько это стоит?</summary>
+          <p>Покупателям — бесплатно. Продавец платит за размещение объявления 30 000 сум один раз; изменять объявление потом бесплатно.</p>
+        </details>
+        <details>
+          <summary>Как я свяжусь с продавцом?</summary>
+          <p>В объявлении есть имя, телефон и Telegram продавца — позвоните или напишите ему напрямую. 2FIT в сделке не участвует и деньги за абонемент не принимает.</p>
+        </details>
+        <details>
+          <summary>Как абонемент переходит к покупателю?</summary>
+          <p>Его переоформляют на покупателя в клубе или в приложении 1Fit — по правилам клуба. Платите продавцу только после переоформления.</p>
         </details>
         <details>
           <summary>С чего начать?</summary>
@@ -378,7 +445,7 @@ footer p { max-width: 46em; }
         </details>
         <details>
           <summary>Остались вопросы?</summary>
-          <p>Напишите в бота — оператор ответит и расскажет об условиях.</p>
+          <p>Напишите в поддержку через бота — оператор ответит.</p>
         </details>
       </div>
     </div>
@@ -400,8 +467,8 @@ footer p { max-width: 46em; }
 
 <footer>
   <div class="wrap">
-    <p>© <span id="y">2026</span> Two Fit</p>
-    <p>Two Fit — независимый сервис. 1Fit — товарный знак его правообладателя.</p>
+    <p>© <span id="y">2026</span> 2FIT · <a href="https://www.instagram.com/2fit_uz/" target="_blank" rel="noopener">Instagram</a></p>
+    <p>2FIT — независимая площадка объявлений, не партнёр клубов. 1Fit, Ozone Fitness Club, Fitness Embassy и UFC Gym — товарные знаки их правообладателей.</p>
   </div>
 </footer>
 
